@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AQUORA - Smart Water Management</title>
+
+<!-- GOOGLE FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- QR SCANNER LIBRARY -->
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+<style>
+
+\* {
+       box-sizing: border-box;
+}
+
+body {
+       margin: 0;
+       font-family: 'Inter', sans-serif;
+       background: #f0f8fb;
+       color: #17324d;
+}
+
+h1, h2, h3, h4 {
+       font-family: 'Poppins', sans-serif;
+}
+
+header {
+       background: #071c35;
+       color: white;
+       padding: 18px 8%;
+       display: flex;
+       justify-content: space-between;
+       align-items: center;
+}
+
+.logo {
+       font-size: 27px;
+       font-weight: 800;
+       color: #16c6d9;
+       letter-spacing: 2px;
+}
+
+.tagline {
+       font-size: 12px;
+       color: #c8e9f0;
+}
+
+.hero {
+       min-height: 330px;
+       padding: 65px 8%;
+       color: white;
+       background:
+       linear-gradient(90deg, rgba(7,28,53,.95), rgba(7,28,53,.45)),
+       url("https://images.unsplash.com/photo-1530053969600-caed2596d242?w=1600")
+       center/cover;
+}
+
+.hero h1 {
+       font-size: 42px;
+       margin-bottom: 10px;
+}
+
+.hero p {
+       font-size: 17px;
+       max-width: 550px;
+       line-height: 1.7;
+}
+
+.highlight {
+       color: #16c6d9;
+}
+
+.container {
+       width: 90%;
+       max-width: 1100px;
+       margin: 35px auto;
+}
+
+.card {
+       background: white;
+       padding: 28px;
+       border-radius: 15px;
+       box-shadow: 0 5px 20px rgba(7,28,53,.08);
+       margin-bottom: 25px;
+}
+
+.card h2, .card h3 {
+       color: #071c35;
+}
+
+input, select, textarea {
+       width: 100%;
+       padding: 12px;
+       margin-top: 8px;
+       margin-bottom: 18px;
+       border: 1px solid #cbdde5;
+       border-radius: 8px;
+       font-family: 'Inter', sans-serif;
+       font-size: 14px;
+}
+
+input:focus, select:focus, textarea:focus {
+       outline: none;
+       border: 1px solid #16c6d9;
+       box-shadow: 0 0 5px rgba(22,198,217,.3);
+}
+
+label {
+       font-weight: 600;
+       font-size: 14px;
+}
+
+textarea {
+       min-height: 90px;
+       resize: vertical;
+}
+
+button {
+       background: #087e9c;
+       color: white;
+       padding: 12px 20px;
+       border: none;
+       border-radius: 8px;
+       cursor: pointer;
+       font-weight: 600;
+       font-family: 'Poppins', sans-serif;
+       margin: 5px 3px;
+       transition: .3s;
+}
+
+button:hover {
+       background: #071c35;
+       transform: translateY(-2px);
+}
+
+.secondary {
+       background: #e5f7fa;
+       color: #087e9c;
+}
+
+.secondary:hover {
+       background: #c8f0f5;
+       color: #071c35;
+}
+
+.danger {
+       background: #d9534f;
+}
+
+.login-card {
+       max-width: 430px;
+       margin: 40px auto;
+       text-align: center;
+}
+
+.login-image {
+       width: 100%;
+       max-height: 150px;
+       object-fit: cover;
+       border-radius: 10px;
+}
+
+.welcome {
+       background: #071c35;
+       color: white;
+       padding: 25px;
+       border-radius: 12px;
+       margin-bottom: 25px;
+}
+
+.welcome h2 {
+       color: #16c6d9;
+}
+
+.stats {
+       display: grid;
+       grid-template-columns: repeat(4, minmax(0, 1fr));
+       gap: 18px;
+       margin: 20px 0;
+}
+
+.stat-card {
+       background: white;
+       padding: 22px;
+       border-radius: 12px;
+       border-left: 5px solid #16c6d9;
+       box-shadow: 0 4px 12px rgba(7,28,53,.06);
+}
+
+.stat-card h2 {
+       color: #087e9c;
+       font-size: 30px;
+       margin: 5px 0;
+}
+
+.report-card {
+       background: #f7fcfd;
+       border: 1px solid #dcecf0;
+       border-radius: 12px;
+       padding: 20px;
+       margin: 15px 0;
+       overflow-wrap: anywhere;
+}
+
+.report-card h4 {
+       color: #087e9c;
+}
+
+.status {
+       display: inline-block;
+       padding: 6px 12px;
+       border-radius: 20px;
+       font-size: 12px;
+       font-weight: 700;
+}
+
+.Pending {
+       background: #fff0c2;
+       color: #8b6500;
+}
+
+.InProgress {
+       background: #d8ecff;
+       color: #1762a0;
+}
+
+.Resolved {
+       background: #d8f5df;
+       color: #20733a;
+}
+
+#guestQrReader,
+#registeredQrReader {
+       width: 100%;
+       max-width: 450px;
+       margin: 15px auto;
+}
+
+.qr-box {
+       text-align: center;
+       background: #f0f9fb;
+       border: 1px dashed #16aabe;
+       border-radius: 12px;
+       padding: 18px;
+       margin-bottom: 20px;
+}
+
+footer {
+       background: #071c35;
+       color: #c8e9f0;
+       text-align: center;
+       padding: 25px;
+       margin-top: 50px;
+       font-size: 13px;
+}
+
+[hidden] {
+       display: none !important;
+}
+
+@media(max-width: 650px) {
+
+       .hero h1 {
+           font-size: 30px;
+       }
+
+       .stats {
+           grid-template-columns: repeat(2, minmax(0, 1fr));
+       }
+
+       header {
+           padding: 15px 5%;
+       }
+
+       .container {
+           width: 94%;
+       }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+       <div>
+           <div class="logo">💧 AQUORA</div>
+           <div class="tagline">Every Drop. Intelligently Managed.</div>
+       </div>
+
+       <div>Smart Water Management</div>
+</header>
+
+
+<section class="hero">
+
+       <h1>
+           Smart Water.<br>
+           <span class="highlight">Better Tomorrow.</span>
+       </h1>
+
+       <p>
+           A smarter approach to campus water management.
+           Report leaks, track maintenance and help prevent
+           water wastage with AQUORA.
+       </p>
+
+       <button onclick="showGuestForm()">Report a Leakage</button>
+
+</section>
+
+
+<div class="container">
+
+       <!-- LOGIN -->
+
+       <section id="loginSection" class="card login-card">
+
+           <img
+               class="login-image"
+               src="https://images.unsplash.com/photo-1437482078695-73f5ca6c96e2?w=900"
+               alt="Clean flowing water"
+           >
+
+           <h2>Welcome to AQUORA</h2>
+
+           <p>Login to access your dashboard.</p>
+
+           <label>Enter Your Passcode</label>
+
+           <input
+               type="password"
+               id="passcode"
+               placeholder="Enter passcode"
+           >
+
+           <button onclick="login()">Login</button>
+
+           <p id="loginMessage"></p>
+
+           <hr>
+
+           <p>Don't have an account?</p>
+
+           <button class="secondary" onclick="showGuestForm()">
+               Continue as Guest
+           </button>
+
+       </section>
+
+
+       <!-- GUEST REPORT -->
+
+       <section id="guestSection" class="card" hidden>
+
+           <h2>Guest Leakage Report</h2>
+
+           <p>Help us save water by reporting a leakage.</p>
+
+           <div class="qr-box">
+
+               <h3>📷 Scan QR Code</h3>
+
+               <p>Scan the location QR code to identify the leakage location automatically.</p>
+
+               <button onclick="startCamera('guest')">
+                   Open Camera & Scan
+               </button>
+
+               <button class="secondary" onclick="stopCamera()">
+                   Stop Camera
+               </button>
+
+               <div id="guestQrReader"></div>
+
+               <p id="guestQrMessage"></p>
+
+           </div>
+
+           <label>Location</label>
+
+           <input
+               type="text"
+               id="guestLocation"
+               placeholder="Scan QR or enter location manually"
+           >
+
+           <label>Leakage Type</label>
+
+           <select id="guestType">
+               <option>Pipe Leakage</option>
+               <option>Tap Leakage</option>
+               <option>Tank Overflow</option>
+               <option>Other</option>
+           </select>
+
+           <label>Description</label>
+
+           <textarea
+               id="guestDescription"
+               placeholder="Describe the issue"
+           ></textarea>
+
+           <label>Date</label>
+
+           <input type="date" id="guestDate">
+
+           <button onclick="submitGuestReport()">Submit Report</button>
+
+           <button class="secondary" onclick="goHome()">Back</button>
+
+           <p id="guestMessage"></p>
+
+       </section>
+
+
+       <!-- DASHBOARD -->
+
+       <section id="dashboardSection" hidden>
+
+           <div class="welcome">
+
+               <h2 id="welcomeMessage"></h2>
+
+               <p id="roleMessage"></p>
+
+               <p>Welcome to your AQUORA control panel.</p>
+
+           </div>
+
+
+           <!-- STATISTICS -->
+
+           <div class="stats">
+
+               <div class="stat-card">
+                   <p>Total Reports</p>
+                   <h2 id="totalCount">0</h2>
+               </div>
+
+               <div class="stat-card">
+                   <p>Pending</p>
+                   <h2 id="pendingCount">0</h2>
+               </div>
+
+               <div class="stat-card">
+                   <p>In Progress</p>
+                   <h2 id="inProgressCount">0</h2>
+               </div>
+
+               <div class="stat-card">
+                   <p>Resolved</p>
+                   <h2 id="resolvedCount">0</h2>
+               </div>
+
+           </div>
+
+
+           <div class="card">
+
+               <button onclick="showReportForm()">
+                   \+ Report Leakage
+               </button>
+
+               <button class="secondary" onclick="displayReports()">
+                   View Reports
+               </button>
+
+               <button class="danger" onclick="logout()">
+                   Logout
+               </button>
+
+           </div>
+
+
+           <!-- REGISTERED USER REPORT FORM -->
+
+           <div id="reportForm" class="card" hidden>
+
+               <h2>Report Water Leakage</h2>
+
+               <div class="qr-box">
+
+                   <h3>📷 Scan QR Code</h3>
+
+                   <p>Scan a campus QR code to fill in the location.</p>
+
+                   <button onclick="startCamera('registered')">
+                       Open Camera & Scan
+                   </button>
+
+                   <button class="secondary" onclick="stopCamera()">
+                       Stop Camera
+                   </button>
+
+                   <div id="registeredQrReader"></div>
+
+                   <p id="registeredQrMessage"></p>
+
+               </div>
+
+               <label>Location</label>
+
+               <input
+                   type="text"
+                   id="location"
+                   placeholder="Scan QR or enter location manually"
+               >
+
+               <label>Leakage Type</label>
+
+               <select id="leakageType">
+                   <option>Pipe Leakage</option>
+                   <option>Tap Leakage</option>
+                   <option>Tank Overflow</option>
+                   <option>Other</option>
+               </select>
+
+               <label>Description</label>
+
+               <textarea
+                   id="description"
+                   placeholder="Describe the issue"
+               ></textarea>
+
+               <label>Date</label>
+
+               <input type="date" id="reportDate">
+
+               <button onclick="submitReport()">Submit Report</button>
+
+               <button class="secondary" onclick="hideReportForm()">Cancel</button>
+
+               <p id="reportMessage"></p>
+
+           </div>
+
+
+           <!-- REPORT LIST -->
+
+           <div id="reportsSection" class="card" hidden>
+
+               <h2>Leakage Reports</h2>
+
+               <input
+                   type="text"
+                   id="searchBox"
+                   placeholder="Search by location..."
+                   oninput="displayReports()"
+               >
+
+               <select id="statusFilter" onchange="displayReports()">
+
+                   <option value="All">All Statuses</option>
+                   <option value="Pending">Pending</option>
+                   <option value="In Progress">In Progress</option>
+                   <option value="Resolved">Resolved</option>
+
+               </select>
+
+               <div id="reportList"></div>
+
+           </div>
+
+       </section>
+
+</div>
+
+
+<footer>
+
+       <h3>AQUORA 💧</h3>
+
+       <p>Every Drop. Intelligently Managed.</p>
+
+       <p>Smart Water Management System | 2026</p>
+
+</footer>
+
+
+<script>
+
+// --------------------------------
+// USER DATA
+// --------------------------------
+
+const students = [];
+
+for (let i = 574; i <= 594; i++) {
+       students.push("26CS" + i);
+}
+
+const faculty = [
+       "FCT001", "FCT002", "FCT003", "FCT004", "FCT005"
+];
+
+const workers = [
+       "WRK001", "WRK002", "WRK003", "WRK004", "WRK005"
+];
+
+const admin = ["ADM001"];
+
+let currentUser = "";
+let currentRole = "";
+
+
+// --------------------------------
+// LOCAL STORAGE
+// --------------------------------
+
+let reports = JSON.parse(
+       localStorage.getItem("aquoraReports")
+) || [];
+
+function saveReports() {
+
+       localStorage.setItem(
+           "aquoraReports",
+           JSON.stringify(reports)
+       );
+
+}
+
+
+// --------------------------------
+// LOGIN
+// --------------------------------
+
+function login() {
+
+       let code = document.getElementById("passcode")
+           .value.trim().toUpperCase();
+
+       if (students.includes(code)) {
+           currentRole = "Student";
+       }
+
+       else if (faculty.includes(code)) {
+           currentRole = "Faculty";
+       }
+
+       else if (workers.includes(code)) {
+           currentRole = "Worker";
+       }
+
+       else if (admin.includes(code)) {
+           currentRole = "Admin";
+       }
+
+       else {
+
+           document.getElementById("loginMessage").innerText =
+               "Invalid Passcode!";
+
+           return;
+
+       }
+
+       currentUser = code;
+
+       document.getElementById("loginSection").hidden = true;
+
+       document.getElementById("guestSection").hidden = true;
+
+       document.getElementById("dashboardSection").hidden = false;
+
+       document.getElementById("welcomeMessage").innerText =
+           "Welcome, " + currentUser;
+
+       document.getElementById("roleMessage").innerText =
+           "Role: " + currentRole;
+
+       document.getElementById("passcode").value = "";
+
+       updateStats();
+
+}
+
+
+// --------------------------------
+// GUEST ACCESS
+// --------------------------------
+
+function showGuestForm() {
+
+       stopCamera();
+
+       document.getElementById("loginSection").hidden = true;
+
+       document.getElementById("dashboardSection").hidden = true;
+
+       document.getElementById("guestSection").hidden = false;
+
+}
+
+
+function goHome() {
+
+       stopCamera();
+
+       document.getElementById("guestSection").hidden = true;
+
+       document.getElementById("loginSection").hidden = false;
+
+}
+
+
+// --------------------------------
+// QR CAMERA SYSTEM
+// --------------------------------
+
+let qrScanner = null;
+let cameraMode = "";
+
+function getQrReaderId(mode) {
+       return mode === "guest" ? "guestQrReader" : "registeredQrReader";
+}
+
+function getQrMessageElement(mode) {
+       return document.getElementById(
+           mode === "guest" ? "guestQrMessage" : "registeredQrMessage"
+       );
+}
+
+async function startCamera(mode) {
+
+       if (mode !== "guest" && mode !== "registered") {
+           return;
+       }
+
+       const messageElement = getQrMessageElement(mode);
+
+       if (!window.isSecureContext) {
+           messageElement.innerText =
+               "Camera requires HTTPS or localhost.";
+           return;
+       }
+
+       if (!window.Html5Qrcode) {
+           messageElement.innerText =
+               "QR scanner library could not load. Check your internet connection.";
+           return;
+       }
+
+       await stopCamera();
+       cameraMode = mode;
+       qrScanner = new Html5Qrcode(getQrReaderId(mode));
+       messageElement.innerText = "Requesting camera permission...";
+
+       try {
+           await qrScanner.start(
+               { facingMode: "environment" },
+               {
+                   fps: 10,
+                   qrbox: { width: 230, height: 230 }
+               },
+               function(decodedText) {
+                   let locationName = getLocationFromQR(decodedText);
+
+                   if (!locationName) {
+                       messageElement.innerText =
+                           "QR code not recognised as an AQUORA location.";
+                       return;
+                   }
+
+                   if (mode === "guest") {
+                       document.getElementById("guestLocation").value =
+                           locationName;
+                   } else {
+                       document.getElementById("location").value =
+                           locationName;
+                   }
+
+                   messageElement.innerText =
+                       "Location identified: " + locationName;
+                   stopCamera();
+               },
+               function() {
+                   // Ignore unsuccessful scan frames.
+               }
+           );
+
+           messageElement.innerText =
+               "Camera is active. Point it at an AQUORA QR code.";
+       }
+       catch (error) {
+           messageElement.innerText =
+               "Camera access failed. Allow camera permission and try again.";
+           qrScanner = null;
+       }
+}
+
+
+// --------------------------------
+// READ QR LOCATION
+// --------------------------------
+
+function getLocationFromQR(text) {
+
+       let value = text.trim();
+
+       // AQUORA location QR format: AQUORA:<exact campus location>
+       // Sample: AQUORA:Main Block - Ground Floor
+
+       if (value.toUpperCase().startsWith("AQUORA:")) {
+
+           return value.substring(7).trim();
+
+       }
+
+       // Also accept a URL with an AQUORA location parameter.
+
+       try {
+
+           let url = new URL(value);
+
+           if (url.searchParams.has("location")) {
+
+               return url.searchParams.get("location");
+
+           }
+
+       }
+
+       catch (error) {
+
+           // QR content was not a URL.
+       }
+
+       return null;
+
+}
+
+
+// --------------------------------
+// STOP CAMERA
+// --------------------------------
+
+async function stopCamera() {
+
+       if (qrScanner) {
+
+           try {
+
+               if (qrScanner.isScanning) {
+                   await qrScanner.stop();
+               }
+
+               qrScanner.clear();
+
+           }
+
+           catch (error) {
+
+               console.log("Camera stopped.");
+
+           }
+
+           qrScanner = null;
+
+       }
+
+}
+
+
+// --------------------------------
+// GUEST REPORT SUBMISSION
+// --------------------------------
+
+function submitGuestReport() {
+
+       let location = document.getElementById("guestLocation").value.trim();
+
+       let type = document.getElementById("guestType").value;
+
+       let description = document.getElementById("guestDescription").value.trim();
+
+       let date = document.getElementById("guestDate").value;
+
+       if (!location || !description || !date) {
+
+           document.getElementById("guestMessage").innerText =
+               "Please fill all fields.";
+
+           return;
+
+       }
+
+       let report = {
+
+           id: Date.now(),
+
+           reporter: "Guest",
+
+           role: "Guest",
+
+           location: location,
+
+           type: type,
+
+           description: description,
+
+           date: date,
+
+           status: "Pending",
+
+           assignedWorker: ""
+
+       };
+
+       reports.push(report);
+
+       saveReports();
+
+       document.getElementById("guestMessage").innerText =
+           "Report submitted successfully!";
+
+       document.getElementById("guestLocation").value = "";
+
+       document.getElementById("guestDescription").value = "";
+
+       document.getElementById("guestDate").value = "";
+
+}
+
+
+// --------------------------------
+// REPORT FORM
+// --------------------------------
+
+function showReportForm() {
+
+       document.getElementById("reportForm").hidden = false;
+
+       document.getElementById("reportsSection").hidden = true;
+
+}
+
+function hideReportForm() {
+
+       stopCamera();
+
+       document.getElementById("reportForm").hidden = true;
+
+}
+
+
+// --------------------------------
+// REGISTERED USER REPORT
+// --------------------------------
+
+function submitReport() {
+
+       let location = document.getElementById("location").value.trim();
+
+       let type = document.getElementById("leakageType").value;
+
+       let description = document.getElementById("description").value.trim();
+
+       let date = document.getElementById("reportDate").value;
+
+       if (!location || !description || !date) {
+
+           document.getElementById("reportMessage").innerText =
+               "Please fill all fields.";
+
+           return;
+
+       }
+
+       let report = {
+
+           id: Date.now(),
+
+           reporter: currentUser,
+
+           role: currentRole,
+
+           location: location,
+
+           type: type,
+
+           description: description,
+
+           date: date,
+
+           status: "Pending",
+
+           assignedWorker: ""
+
+       };
+
+       reports.push(report);
+
+       saveReports();
+
+       document.getElementById("reportMessage").innerText =
+           "Leakage report submitted successfully!";
+
+       document.getElementById("location").value = "";
+
+       document.getElementById("description").value = "";
+
+       document.getElementById("reportDate").value = "";
+
+       updateStats();
+
+       displayReports();
+
+}
+
+
+// --------------------------------
+// DASHBOARD STATISTICS
+// --------------------------------
+
+function updateStats() {
+
+    let visibleReports = reports.filter(function(report) {
+
+        return currentRole === "Admin" ||
+            currentRole === "Faculty" ||
+            report.reporter === currentUser ||
+            (currentRole === "Worker" &&
+                (
+                    report.assignedWorker === currentUser ||
+                    ((report.role === "Student" || report.role === "Faculty") &&
+                     !report.assignedWorker)
+                )
+            );
+
+    });
+
+    document.getElementById("totalCount").innerText = visibleReports.length;
+    document.getElementById("pendingCount").innerText =
+        visibleReports.filter(r => r.status === "Pending").length;
+    document.getElementById("inProgressCount").innerText =
+        visibleReports.filter(r => r.status === "In Progress").length;
+    document.getElementById("resolvedCount").innerText =
+        visibleReports.filter(r => r.status === "Resolved").length;
+
+}
+
+
+// --------------------------------
+// DISPLAY REPORTS
+// --------------------------------
+
+function displayReports() {
+
+    document.getElementById("reportForm").hidden = true;
+    document.getElementById("reportsSection").hidden = false;
+
+    let search = document.getElementById("searchBox").value.toLowerCase();
+    let filter = document.getElementById("statusFilter").value;
+    let output = "";
+
+    let visibleReports = reports.filter(function(report) {
+
+        let matchesSearch = report.location.toLowerCase().includes(search);
+        let matchesStatus = filter === "All" || report.status === filter;
+
+        let matchesUser =
+            currentRole === "Admin" ||
+            currentRole === "Faculty" ||
+            report.reporter === currentUser ||
+            (currentRole === "Worker" &&
+                (
+                    report.assignedWorker === currentUser ||
+                    ((report.role === "Student" || report.role === "Faculty") &&
+                     !report.assignedWorker)
+                )
+            );
+
+        return matchesSearch && matchesStatus && matchesUser;
+
+    });
+
+    if (visibleReports.length === 0) {
+        output = "<p>No reports found.</p>";
+    }
+
+    visibleReports.forEach(function(report) {
+
+        let statusClass = report.status.replace(" ", "");
+
+        output += `
+            <div class="report-card">
+                <h4>Report #${report.id}</h4>
+                <p><b>Reporter:</b> ${escapeHTML(report.reporter)}</p>
+                <p><b>Reporter Role:</b> ${escapeHTML(report.role || "Guest")}</p>
+                <p><b>Location:</b> ${escapeHTML(report.location)}</p>
+                <p><b>Type:</b> ${escapeHTML(report.type)}</p>
+                <p><b>Description:</b> ${escapeHTML(report.description)}</p>
+                <p><b>Date:</b> ${escapeHTML(report.date)}</p>
+                <p><b>Status:</b>
+                    <span class="status ${statusClass}">${escapeHTML(report.status)}</span>
+                </p>
+                <p><b>Worker Handling This Job:</b>
+                    ${escapeHTML(report.assignedWorker || "Not Picked Yet")}
+                </p>
+        `;
+
+        // Admin retains the ability to assign or change a worker.
+        if (currentRole === "Admin") {
+            output += `
+                <label>Assign / Change Worker:</label>
+                <select id="worker${report.id}">
+                    <option value="">Select Worker</option>
+                    ${workers.map(function(worker) {
+                        return `<option value="${worker}" ${report.assignedWorker === worker ? "selected" : ""}>${worker}</option>`;
+                    }).join("")}
+                </select>
+                <button onclick="assignWorker(${report.id})">Assign Worker</button>
+                ${statusButtons(report.id)}
+            `;
+        }
+        // Any worker can claim an unassigned Student/Faculty report.
+        else if (
+            currentRole === "Worker" &&
+            !report.assignedWorker &&
+            (report.role === "Student" || report.role === "Faculty")
+        ) {
+            output += `
+                <button onclick="takeJob(${report.id})">Take This Job</button>
+            `;
+        }
+        // Only the worker who owns the assignment can update its status.
+        else if (
+            currentRole === "Worker" &&
+            report.assignedWorker === currentUser
+        ) {
+            output += statusButtons(report.id);
+        }
+
+        output += "</div>";
+
+    });
+
+    document.getElementById("reportList").innerHTML = output;
+
+}
+
+
+// --------------------------------
+// WORKER VOLUNTARILY TAKES A JOB
+// --------------------------------
+
+function takeJob(id) {
+
+    if (currentRole !== "Worker") {
+        alert("Only workers can take jobs.");
+        return;
+    }
+
+    let report = reports.find(function(r) {
+        return r.id === id;
+    });
+
+    if (!report) {
+        alert("Report not found.");
+        return;
+    }
+
+    if (report.assignedWorker) {
+        alert("This job has already been taken or assigned.");
+        displayReports();
+        return;
+    }
+
+    if (report.role !== "Student" && report.role !== "Faculty") {
+        alert("Only Student and Faculty reports are available for voluntary pickup.");
+        return;
+    }
+
+    report.assignedWorker = currentUser;
+    saveReports();
+
+    alert("You have successfully taken this job!");
+    displayReports();
+    updateStats();
+
+}
+
+
+// --------------------------------
+// STATUS BUTTONS
+// --------------------------------
+
+function statusButtons(id) {
+
+       return `
+
+           <br>
+
+           <button onclick="updateStatus(${id}, 'Pending')">
+               Pending
+           </button>
+
+           <button onclick="updateStatus(${id}, 'In Progress')">
+               In Progress
+           </button>
+
+           <button onclick="updateStatus(${id}, 'Resolved')">
+               Resolved
+           </button>
+
+       `;
+
+}
+
+
+// --------------------------------
+// ASSIGN WORKER
+// --------------------------------
+
+function assignWorker(id) {
+
+    let worker = document.getElementById("worker" + id).value;
+
+    if (!worker || !workers.includes(worker)) {
+        alert("Please select a valid worker.");
+        return;
+    }
+
+    let report = reports.find(function(r) {
+        return r.id === id;
+    });
+
+    if (report && currentRole === "Admin") {
+        report.assignedWorker = worker;
+        saveReports();
+        displayReports();
+        updateStats();
+    }
+
+}
+
+
+// --------------------------------
+// UPDATE STATUS
+// --------------------------------
+
+function updateStatus(id, newStatus) {
+
+       let report = reports.find(function(r) {
+           return r.id === id;
+       });
+
+       if (!report) return;
+
+       if (
+
+           currentRole === "Admin" ||
+
+           (currentRole === "Worker" &&
+           report.assignedWorker === currentUser)
+
+       ) {
+
+           report.status = newStatus;
+
+           saveReports();
+
+           displayReports();
+
+           updateStats();
+
+       }
+
+}
+
+
+// --------------------------------
+// ESCAPE HTML
+// --------------------------------
+
+function escapeHTML(value) {
+
+       return String(value).replace(/[&<>"']/g, function(char) {
+
+           return {
+
+               "&": "\&amp;",
+
+               "<": "\&lt;",
+
+               ">": "\&gt;",
+
+               '"': "\&quot;",
+
+               "'": "\&#39;"
+
+           }[char];
+
+       });
+
+}
+
+
+// --------------------------------
+// LOGOUT
+// --------------------------------
+
+function logout() {
+
+       stopCamera();
+
+       currentUser = "";
+
+       currentRole = "";
+
+       document.getElementById("dashboardSection").hidden = true;
+
+       document.getElementById("guestSection").hidden = true;
+
+       document.getElementById("loginSection").hidden = false;
+
+       document.getElementById("reportForm").hidden = true;
+
+       document.getElementById("reportsSection").hidden = true;
+
+}
+
+
+// --------------------------------
+// DEFAULT DATE
+// --------------------------------
+
+document.getElementById("reportDate").value =
+       new Date().toISOString().split("T")[0];
+
+document.getElementById("guestDate").value =
+       new Date().toISOString().split("T")[0];
+
+</script>
+
+</body>
+</html>
